@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Meu Diário IA, um diário inteligente com IA para autoconhecimento, bem-estar e evolução pessoal."
+    />
+    <title>Meu Diário IA</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9.5V21h14V9.5" />
+        <path d="M9 21v-6h6v6" />
+      </symbol>
+      <symbol id="icon-ai" viewBox="0 0 24 24">
+        <path d="M12 3v3" />
+        <path d="M12 18v3" />
+        <path d="m4.9 4.9 2.1 2.1" />
+        <path d="m17 17 2.1 2.1" />
+        <path d="M3 12h3" />
+        <path d="M18 12h3" />
+        <path d="m4.9 19.1 2.1-2.1" />
+        <path d="m17 7 2.1-2.1" />
+        <circle cx="12" cy="12" r="4.2" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 19V5" />
+        <path d="M4 19h16" />
+        <path d="m7 15 3.2-3.8 3 2.5L19 7" />
+      </symbol>
+      <symbol id="icon-timeline" viewBox="0 0 24 24">
+        <path d="M12 5v14" />
+        <circle cx="12" cy="6" r="2" />
+        <circle cx="12" cy="12" r="2" />
+        <circle cx="12" cy="18" r="2" />
+        <path d="M14 6h5" />
+        <path d="M5 12h5" />
+        <path d="M14 18h5" />
+      </symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v3" />
+        <path d="M12 19v3" />
+        <path d="M2 12h3" />
+        <path d="M19 12h3" />
+      </symbol>
+      <symbol id="icon-gem" viewBox="0 0 24 24">
+        <path d="M6 3h12l4 6-10 12L2 9z" />
+        <path d="M2 9h20" />
+        <path d="M9 3 7 9l5 12 5-12-2-6" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.9 4.9 1.4 1.4" />
+        <path d="m17.7 17.7 1.4 1.4" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m4.9 19.1 1.4-1.4" />
+        <path d="m17.7 6.3 1.4-1.4" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a7 7 0 1 0 11.5 11.5Z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14" />
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="icon-mic" viewBox="0 0 24 24">
+        <rect x="9" y="3" width="6" height="11" rx="3" />
+        <path d="M5 11a7 7 0 0 0 14 0" />
+        <path d="M12 18v3" />
+      </symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24">
+        <path d="M4 7h4l1.6-2h4.8L16 7h4v13H4z" />
+        <circle cx="12" cy="13.5" r="3.5" />
+      </symbol>
+      <symbol id="icon-tag" viewBox="0 0 24 24">
+        <path d="M4 12V5h7l9 9-7 7z" />
+        <circle cx="8.5" cy="8.5" r="1" />
+      </symbol>
+      <symbol id="icon-smile" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M8.5 10h.01" />
+        <path d="M15.5 10h.01" />
+        <path d="M8.5 14.5a5 5 0 0 0 7 0" />
+      </symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24">
+        <path d="M22 2 11 13" />
+        <path d="m22 2-7 20-4-9-9-4z" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M5 21h14" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 13 4 4L19 7" />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="10" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M20.8 4.6a5.2 5.2 0 0 0-7.4 0L12 6l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 20.8 20.8 12a5.2 5.2 0 0 0 0-7.4Z" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg aria-hidden="true"><use href="#icon-ai"></use></svg>
+          </div>
+          <div>
+            <p>Meu Diário IA</p>
+            <span>Premium</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-view="home" aria-pressed="true">
+            <svg aria-hidden="true"><use href="#icon-home"></use></svg>
+            <span>Início</span>
+          </button>
+          <button class="nav-item" data-view="assistant" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-ai"></use></svg>
+            <span>Assistente</span>
+          </button>
+          <button class="nav-item" data-view="learned" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-ai"></use></svg>
+            <span>IA sabe</span>
+          </button>
+          <button class="nav-item" data-view="dashboard" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-chart"></use></svg>
+            <span>Evolução</span>
+          </button>
+          <button class="nav-item" data-view="memories" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-heart"></use></svg>
+            <span>Memórias</span>
+          </button>
+          <button class="nav-item" data-view="life" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-chart"></use></svg>
+            <span>Mapa da vida</span>
+          </button>
+          <button class="nav-item" data-view="reports" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-download"></use></svg>
+            <span>Relatórios</span>
+          </button>
+          <button class="nav-item" data-view="journey" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-timeline"></use></svg>
+            <span>Minha Jornada</span>
+          </button>
+          <button class="nav-item" data-view="timeline" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-timeline"></use></svg>
+            <span>Linha do tempo</span>
+          </button>
+          <button class="nav-item" data-view="goals" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-target"></use></svg>
+            <span>Objetivos</span>
+          </button>
+          <button class="nav-item" data-view="premium" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#icon-gem"></use></svg>
+            <span>Premium</span>
+          </button>
+        </nav>
+
+        <div class="privacy-note">
+          <svg aria-hidden="true"><use href="#icon-lock"></use></svg>
+          <div>
+            <strong>Espaço privado</strong>
+            <span>Criptografia, backup e memória contextual.</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <span class="today-label" id="todayLabel"></span>
+            <h1>Meu Diário IA</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="restartOnboarding" title="Rever onboarding" aria-label="Rever onboarding">
+              <svg aria-hidden="true"><use href="#icon-heart"></use></svg>
+            </button>
+            <button class="icon-button" id="themeToggle" title="Alternar tema" aria-label="Alternar tema">
+              <svg aria-hidden="true"><use href="#icon-moon"></use></svg>
+            </button>
+            <button class="quiet-button" id="exportReport">
+              <svg aria-hidden="true"><use href="#icon-download"></use></svg>
+              Exportar PDF
+            </button>
+          </div>
+        </header>
+
+        <section class="view is-active" id="view-home" aria-labelledby="homeTitle">
+          <div class="hero-band">
+            <div class="hero-copy">
+              <div class="greeting-row">
+                <span class="time-icon" id="timeIcon" aria-hidden="true"></span>
+                <p id="greetingText">Bom dia</p>
+              </div>
+              <h2 id="homeTitle">Como foi seu dia?</h2>
+              <p class="hero-subtitle">Registre o que aconteceu, organize suas emoções e receba reflexões inteligentes para evoluir com calma.</p>
+            </div>
+            <div class="hero-visual" aria-label="Ilustração do diário inteligente">
+              <img src="./assets/ai-journal-hero.png" alt="" />
+              <div class="floating-metric">
+                <span>Insight da semana</span>
+                <strong>Limites claros aumentam sua energia.</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-grid" id="statGrid" aria-label="Métricas do diário"></div>
+          <section class="lumi-companion-card" id="lumiCompanion" aria-label="Lumi, companheiro emocional">
+            <div class="lumi-figure" aria-hidden="true">
+              <span class="lumi-body"></span>
+              <span class="lumi-head"></span>
+              <span class="lumi-beak"></span>
+              <span class="lumi-eye"></span>
+              <span class="lumi-wing"></span>
+              <span class="lumi-foot foot-one"></span>
+              <span class="lumi-foot foot-two"></span>
+            </div>
+            <div>
+              <span class="eyebrow">Lumi</span>
+              <h3 id="lumiMessage">Hoje pode ser um bom dia para cuidar de voce com calma.</h3>
+              <p id="lumiSubmessage">Seu companheiro acompanha registros, metas, humor e relatorios sem pressa ou cobranca.</p>
+            </div>
+          </section>
+          <section class="ai-command-center" aria-label="Nucleo inteligente da IA">
+            <div class="ai-command-copy">
+              <span class="eyebrow">Mentor proativo</span>
+              <h3 id="aiCoreTitle">A IA esta lendo sua jornada com contexto.</h3>
+              <p id="aiCoreSummary">Cada registro alimenta memorias, recomendacoes, metas, evolucao e relatorios.</p>
+            </div>
+            <div class="proactive-strip" id="homeProactiveInsights"></div>
+          </section>
+
+          <section class="smart-notifications" aria-label="Notificacoes inteligentes">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Notificacoes inteligentes</span>
+                <h3>Convites contextuais, sem culpa</h3>
+              </div>
+              <span class="status-pill">Retencao etica</span>
+            </div>
+            <div class="notification-list" id="smartNotifications"></div>
+          </section>
+          <section class="journal-panel" aria-label="Novo registro">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Registro de hoje</span>
+                <h3>Escrita livre</h3>
+              </div>
+              <span class="status-pill" id="draftStatus">Rascunho seguro</span>
+            </div>
+
+            <div class="checkin-block" aria-label="Check-in emocional inteligente">
+              <div>
+                <span class="eyebrow">Check-in diario rapido</span>
+                <h4>Como voce esta se sentindo hoje?</h4>
+              </div>
+              <div class="mood-row" role="radiogroup" aria-label="Humor atual">
+                <button class="mood-chip is-selected" data-label="Estou bem" data-mood="Tranquilo" data-score="4" data-question="O que esta funcionando agora que merece ser preservado?" role="radio" aria-checked="true">Estou bem</button>
+                <button class="mood-chip" data-label="Estou ansioso" data-mood="Ansioso" data-score="2" data-question="O que esta ocupando mais espaco na sua mente agora?" role="radio" aria-checked="false">Estou ansioso</button>
+                <button class="mood-chip" data-label="Estou cansado" data-mood="Cansado" data-score="2" data-question="O que mais consumiu sua energia hoje?" role="radio" aria-checked="false">Estou cansado</button>
+                <button class="mood-chip" data-label="Tive um dia dificil" data-mood="Triste" data-score="2" data-question="O que voce precisou carregar hoje que merece acolhimento?" role="radio" aria-checked="false">Tive um dia dificil</button>
+                <button class="mood-chip" data-label="Quero desabafar" data-mood="Frustrado" data-score="2" data-question="Se voce pudesse tirar um peso da mente agora, qual seria?" role="radio" aria-checked="false">Quero desabafar</button>
+                <button class="mood-chip" data-label="Quero so registrar algo rapido" data-mood="Tranquilo" data-score="3" data-question="Qual frase simples resume seu dia?" role="radio" aria-checked="false">Quero so registrar algo rapido</button>
+                <button class="mood-chip" data-label="Estou motivado" data-mood="Motivado" data-score="5" data-question="O que voce gostaria de transformar em progresso hoje?" role="radio" aria-checked="false">Estou motivado</button>
+                <button class="mood-chip" data-label="Estou confuso" data-mood="Confuso" data-score="3" data-question="Qual parte da situacao ainda parece nebulosa?" role="radio" aria-checked="false">Estou confuso</button>
+              </div>
+              <p class="adaptive-prompt" id="adaptivePrompt">O que esta funcionando agora que merece ser preservado?</p>
+            </div>
+
+            <textarea
+              id="journalText"
+              rows="7"
+              placeholder="Escreva seus pensamentos, emocoes ou acontecimentos..."
+            ></textarea>
+
+            <div class="tag-row" aria-label="Tags sugeridas">
+              <button class="tag-chip" data-tag="Trabalho">Trabalho</button>
+              <button class="tag-chip" data-tag="Saúde">Saúde</button>
+              <button class="tag-chip" data-tag="Família">Família</button>
+              <button class="tag-chip" data-tag="Terapia">Terapia</button>
+              <button class="tag-chip" data-tag="Estudo">Estudo</button>
+              <button class="tag-chip" data-tag="Gratidão">Gratidão</button>
+            </div>
+
+            <div class="composer-actions">
+              <div class="tool-row">
+                <button class="icon-button" id="audioButton" title="Adicionar audio" aria-label="Adicionar audio">
+                  <svg aria-hidden="true"><use href="#icon-mic"></use></svg>
+                </button>
+                <label class="icon-button file-trigger" title="Adicionar foto" aria-label="Adicionar foto">
+                  <input id="photoInput" type="file" accept="image/*" />
+                  <svg aria-hidden="true"><use href="#icon-camera"></use></svg>
+                </label>
+                <button class="icon-button" id="emojiButton" title="Adicionar emoji" aria-label="Adicionar emoji">
+                  <svg aria-hidden="true"><use href="#icon-smile"></use></svg>
+                </button>
+                <button class="icon-button" id="tagFocusButton" title="Selecionar tags" aria-label="Selecionar tags">
+                  <svg aria-hidden="true"><use href="#icon-tag"></use></svg>
+                </button>
+              </div>
+              <button class="primary-button" id="saveEntry">
+                <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+                Salvar registro
+              </button>
+            </div>
+            <div class="attachment-row" id="attachmentRow" aria-live="polite"></div>
+          </section>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Análise automática</span>
+              <h3>Insights de IA</h3>
+            </div>
+            <button class="quiet-button" data-view-jump="assistant">
+              <svg aria-hidden="true"><use href="#icon-ai"></use></svg>
+              Conversar
+            </button>
+          </div>
+          <div class="analysis-grid" id="analysisGrid"></div>
+        </section>
+
+        <section class="view" id="view-assistant" aria-labelledby="assistantTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Assistente IA premium</span>
+              <h2 id="assistantTitle">Mentor pessoal, 24 horas</h2>
+            </div>
+            <span class="status-pill">Memória contextual ativa</span>
+          </div>
+          <div class="assistant-layout">
+            <section class="chat-panel" aria-label="Chat com IA">
+              <div class="chat-stream" id="chatStream"></div>
+              <form class="chat-form" id="chatForm">
+                <input id="chatInput" type="text" autocomplete="off" placeholder="Pergunte, desabafe ou organize uma decisão..." />
+                <button class="primary-icon-button" aria-label="Enviar" type="submit">
+                  <svg aria-hidden="true"><use href="#icon-send"></use></svg>
+                </button>
+              </form>
+              <div class="chat-suggestions" id="chatSuggestions" aria-label="Sugestoes rapidas">
+                <button type="button">Me ajude a entender meu dia</button>
+                <button type="button">O que esse sentimento pode significar?</button>
+                <button type="button">Crie uma meta para amanha</button>
+                <button type="button">Me faca uma pergunta profunda</button>
+                <button type="button">Resuma minha semana</button>
+              </div>
+            </section>
+            <aside class="mentor-panel" aria-label="Contexto do assistente">
+              <div class="mentor-avatar">
+                <svg aria-hidden="true"><use href="#icon-ai"></use></svg>
+              </div>
+              <h3>Modo reflexivo</h3>
+              <p>Tom calmo, empático e direto, com foco em clareza emocional e próximas ações pequenas.</p>
+              <div class="memory-list" id="memoryList"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-learned" aria-labelledby="learnedTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">O que a IA aprendeu sobre você</span>
+              <h2 id="learnedTitle">Autoconhecimento que evolui sozinho</h2>
+            </div>
+            <span class="status-pill">Atualização automática</span>
+          </div>
+
+          <section class="learned-hero" id="learnedHero" aria-label="Resumo do perfil aprendido pela IA"></section>
+
+          <div class="learned-grid" id="learnedGrid" aria-label="Descobertas inteligentes da IA"></div>
+
+          <div class="mentor-loop">
+            <section class="experience-panel" aria-label="Insights proativos">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Insights proativos</span>
+                  <h3>A IA não espera você perguntar</h3>
+                </div>
+              </div>
+              <div class="proactive-list" id="proactiveInsights"></div>
+            </section>
+
+            <section class="experience-panel" aria-label="Ciclo inteligente da IA">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Centralidade da IA</span>
+                  <h3>Todo registro alimenta o mentor</h3>
+                </div>
+              </div>
+              <div class="mentor-flow" id="mentorFlow"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-dashboard" aria-labelledby="dashboardTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Dashboard de evolução</span>
+              <h2 id="dashboardTitle">Sua jornada emocional</h2>
+            </div>
+            <span class="status-pill">Atualizado em tempo real</span>
+          </div>
+          <div class="dashboard-grid">
+            <section class="chart-panel wide" aria-label="Gráfico de evolução emocional">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Humor</span>
+                  <h3>Evolução semanal</h3>
+                </div>
+                <span class="mini-legend"><i></i> Ultimos registros</span>
+              </div>
+              <canvas id="moodChart" width="860" height="320"></canvas>
+            </section>
+            <section class="chart-panel" aria-label="Humor predominante">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Predominante</span>
+                  <h3 id="dominantMood">Sereno</h3>
+                </div>
+              </div>
+              <div class="ring-wrap">
+                <svg viewBox="0 0 120 120" class="progress-ring" aria-hidden="true">
+                  <circle cx="60" cy="60" r="48" class="ring-bg"></circle>
+                  <circle cx="60" cy="60" r="48" class="ring-value" id="moodRing"></circle>
+                </svg>
+                <strong id="moodRingValue">82%</strong>
+              </div>
+            </section>
+            <section class="chart-panel" aria-label="Hábitos recorrentes">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Padrões</span>
+                  <h3>Hábitos recorrentes</h3>
+                </div>
+              </div>
+              <div id="habitBars" class="habit-bars"></div>
+            </section>
+            <section class="chart-panel wide" aria-label="Relatório mensal">
+              <div class="report-row">
+                <div>
+                  <span class="eyebrow">Relatório mensal</span>
+                  <h3>Progresso pessoal</h3>
+                  <p id="monthlyReport">Você está criando consistência com reflexões mais claras e escolhas menores, porém repetíveis.</p>
+                </div>
+                <button class="quiet-button" id="monthlyReportButton">
+                  <svg aria-hidden="true"><use href="#icon-download"></use></svg>
+                  Baixar
+                </button>
+              </div>
+              <div class="progress-lanes" id="progressLanes"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-memories" aria-labelledby="memoriesTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Memória longa da IA</span>
+              <h2 id="memoriesTitle">A IA acompanha sua jornada</h2>
+            </div>
+            <span class="status-pill">Contexto de longo prazo</span>
+          </div>
+
+          <section class="memory-hero" id="longMemoryPanel" aria-label="Memória contextual avançada"></section>
+
+          <div class="experience-grid">
+            <section class="experience-panel" aria-label="Memórias inteligentes">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Memórias inteligentes</span>
+                  <h3>Momentos que voltam na hora certa</h3>
+                </div>
+              </div>
+              <div class="memory-list" id="smartMemoryList"></div>
+            </section>
+
+            <section class="experience-panel" aria-label="Cofre de gratidão">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Cofre de gratidão</span>
+                  <h3>MemÃ³rias positivas que sua IA guardou para vocÃª</h3>
+                </div>
+                <span class="entry-mood" id="vaultCount">0 itens</span>
+              </div>
+              <div class="vault-list" id="gratitudeVault"></div>
+            </section>
+
+            <section class="experience-panel wide" aria-label="Carta para o futuro">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Cápsula do tempo digital</span>
+                  <h3>Carta para o futuro</h3>
+                </div>
+                <span class="status-pill">Bloqueada até a data escolhida</span>
+              </div>
+              <div class="future-letter-form">
+                <textarea id="futureLetterText" rows="4" placeholder="Escreva algo que seu eu do futuro precisa lembrar..."></textarea>
+                <div class="future-letter-actions">
+                  <select id="futureLetterDelay" aria-label="Quando abrir a carta">
+                    <option value="1">1 mês</option>
+                    <option value="6">6 meses</option>
+                    <option value="12">1 ano</option>
+                    <option value="60">5 anos</option>
+                  </select>
+                  <button class="primary-button" id="saveFutureLetter">
+                    <svg aria-hidden="true"><use href="#icon-lock"></use></svg>
+                    Guardar carta
+                  </button>
+                </div>
+              </div>
+              <div class="future-letter-list" id="futureLetters"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-life" aria-labelledby="lifeTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Mapa da vida</span>
+              <h2 id="lifeTitle">Onde sua atenção tem vivido</h2>
+            </div>
+            <span class="status-pill">IA anti-burnout ativa</span>
+          </div>
+
+          <section class="burnout-panel" id="burnoutPanel" aria-label="Sistema anti-burnout"></section>
+
+          <div class="life-layout">
+            <section class="experience-panel" aria-label="Distribuição por áreas da vida">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Distribuição de atenção</span>
+                  <h3>Áreas da vida</h3>
+                </div>
+              </div>
+              <div class="life-map" id="lifeMap"></div>
+            </section>
+
+            <section class="experience-panel" aria-label="Árvore de evolução">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Árvore de evolução</span>
+                  <h3 id="treeStage">Crescimento</h3>
+                </div>
+                <span class="entry-mood" id="treeProgress">0%</span>
+              </div>
+              <div class="evolution-tree" id="evolutionTree" aria-hidden="true"></div>
+              <div class="tree-stage-list" id="treeStageList"></div>
+            </section>
+
+            <section class="experience-panel" aria-label="Detector de conquistas">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">IA detectora de conquistas</span>
+                  <h3>Pequenas vitórias percebidas</h3>
+                </div>
+              </div>
+              <div class="achievement-list" id="achievementList"></div>
+            </section>
+
+            <section class="experience-panel" aria-label="Modo reflexão noturna">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Modo reflexão noturna</span>
+                  <h3>Sessão guiada diária</h3>
+                </div>
+                <input class="time-input" id="reflectionTime" type="time" value="21:30" aria-label="Horário da reflexão noturna" />
+              </div>
+              <div class="night-questions" id="nightQuestions"></div>
+              <button class="quiet-button" id="startNightReflection">
+                <svg aria-hidden="true"><use href="#icon-moon"></use></svg>
+                Usar perguntas no diário
+              </button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-reports" aria-labelledby="reportsTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Relatórios premium</span>
+              <h2 id="reportsTitle">Sua jornada em formato editorial</h2>
+            </div>
+            <button class="quiet-button" id="exportPremiumReport">
+              <svg aria-hidden="true"><use href="#icon-download"></use></svg>
+              Exportar revista
+            </button>
+          </div>
+
+          <div class="report-magazine" id="weeklyMagazine"></div>
+          <div class="monthly-report" id="monthlyMagazine"></div>
+          <div class="annual-report" id="annualReport"></div>
+        </section>
+
+        <section class="view" id="view-journey" aria-labelledby="journeyTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Minha Jornada</span>
+              <h2 id="journeyTitle">Sua vida transformada em capÃ­tulos</h2>
+            </div>
+            <span class="status-pill">Linha do tempo cinematogrÃ¡fica</span>
+          </div>
+          <section class="journey-hero" id="journeyHero" aria-label="Resumo da jornada"></section>
+          <div class="journey-rail" id="journeyRail"></div>
+          <section class="experience-panel wide" aria-label="Insights desbloqueÃ¡veis com o tempo">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Desbloqueios naturais</span>
+                <h3>O app fica mais valioso com o tempo</h3>
+              </div>
+            </div>
+            <div class="unlock-grid" id="unlockGrid"></div>
+          </section>
+        </section>
+        <section class="view" id="view-timeline" aria-labelledby="timelineTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Linha do tempo</span>
+              <h2 id="timelineTitle">Toda a sua jornada</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Filtro de periodo">
+              <button class="is-active" data-filter="day">Dia</button>
+              <button data-filter="week">Semana</button>
+              <button data-filter="month">Mês</button>
+              <button data-filter="year">Ano</button>
+            </div>
+          </div>
+          <div class="timeline-list" id="timelineList"></div>
+        </section>
+
+        <section class="view" id="view-goals" aria-labelledby="goalsTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Sistema de objetivos</span>
+              <h2 id="goalsTitle">Metas inteligentes</h2>
+            </div>
+            <span class="status-pill">Plano automático</span>
+          </div>
+          <section class="goal-composer" aria-label="Criar meta">
+            <input id="goalInput" type="text" placeholder="Exemplo: melhorar minha saúde" />
+            <button class="primary-button" id="createGoal">
+              <svg aria-hidden="true"><use href="#icon-target"></use></svg>
+              Criar meta
+            </button>
+          </section>
+          <div class="goal-grid" id="goalGrid"></div>
+        </section>
+
+        <section class="view" id="view-premium" aria-labelledby="premiumTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Recursos premium</span>
+              <h2 id="premiumTitle">Do diário ao mentor pessoal</h2>
+            </div>
+            <span class="status-pill">Web, iOS e Android</span>
+          </div>
+          <div class="pricing-grid">
+            <article class="plan-card">
+              <span class="eyebrow">Gratuito</span>
+              <h3>Diário essencial</h3>
+              <strong>R$0</strong>
+              <ul>
+                <li>Diário básico</li>
+                <li>Resumos simples</li>
+                <li>Histórico limitado</li>
+              </ul>
+              <button class="quiet-button">Plano atual</button>
+            </article>
+            <article class="plan-card featured">
+              <span class="eyebrow">Premium</span>
+              <h3>IA ilimitada</h3>
+              <strong>R$29</strong>
+              <ul>
+                <li>Insights profundos</li>
+                <li>Reconhecimento de voz</li>
+                <li>Exportação PDF</li>
+                <li>Backup em nuvem</li>
+                <li>Metas inteligentes</li>
+                <li>Relatórios mensais</li>
+              </ul>
+              <button class="primary-button">
+                <svg aria-hidden="true"><use href="#icon-gem"></use></svg>
+                Ativar Premium
+              </button>
+            </article>
+          </div>
+          <div class="premium-matrix" id="premiumMatrix"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="onboarding" id="onboarding" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+      <div class="onboarding-card">
+        <button class="icon-button close-button" id="closeOnboarding" aria-label="Fechar onboarding">
+          <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+        </button>
+        <div class="onboarding-media">
+          <img src="./assets/ai-journal-hero.png" alt="" />
+        </div>
+        <div class="onboarding-copy">
+          <span class="eyebrow" id="onboardingStep">Passo 1 de 3</span>
+          <h2 id="onboardingTitle">Entenda melhor sua mente.</h2>
+          <p id="onboardingText">Registre pensamentos e descubra padrões invisíveis.</p>
+          <div class="onboarding-dots" id="onboardingDots" aria-hidden="true"></div>
+          <div class="onboarding-actions">
+            <button class="quiet-button" id="prevOnboarding">Voltar</button>
+            <button class="primary-button" id="nextOnboarding">Começar Agora</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
